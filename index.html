@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>CyberMind Zypheron</title>
+
+<style>
+body{
+  margin:0;
+  font-family:Arial;
+  background:#000;
+  color:#00ffcc;
+}
+
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  background:radial-gradient(circle at top,#001a1a,#000);
+  z-index:-1;
+}
+
+#header{
+  height:140px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  position:relative;
+  border-bottom:1px solid #00ffcc;
+  background:rgba(0,0,0,0.7);
+}
+
+#robot{
+  position:absolute;
+  left:10px;
+  height:120px;
+  filter:drop-shadow(0 0 20px #00ffcc);
+}
+
+#title{
+  font-size:20px;
+  letter-spacing:2px;
+  text-shadow:0 0 10px #00ffcc;
+}
+
+#app{
+  padding:20px;
+}
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:12px;
+}
+
+.card{
+  background:rgba(0,255,204,0.05);
+  border:1px solid #00ffcc;
+  padding:20px;
+  cursor:pointer;
+  text-align:center;
+  font-weight:bold;
+}
+
+.lessonGrid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:10px;
+}
+
+.lesson{
+  background:rgba(0,0,0,0.5);
+  border:1px solid #00ffcc;
+  padding:15px;
+  cursor:pointer;
+}
+
+.box{
+  background:rgba(0,0,0,0.7);
+  padding:20px;
+  border:1px solid #00ffcc33;
+}
+
+button{
+  padding:10px;
+  margin-top:10px;
+  background:#00ffcc;
+  border:none;
+  font-weight:bold;
+  cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<div id="header">
+  <img id="robot" src="https://cdn-icons-png.flaticon.com/512/4712/4712109.png">
+  <div id="title">👨‍💻CYBERMIND ZYPHERON SYSTEM🛠️</div>
+</div>
+
+<div id="app"></div>
+
+<script>
+
+/* ================= API ================= */
+const API_KEYS = {
+  groq: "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",
+  openai: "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"
+};
+
+/* ================= PROMPT IA ================= */
+const SYSTEM_PROMPT = `
+Tu es CyberMind, une IA éducative experte en informatique et cybersécurité.
+
+Objectif :
+- Expliquer clairement les cours
+- Donner des exemples simples
+- Proposer des exercices
+- Corriger les réponses
+
+Règles :
+- 
+- Focus sur apprentissage et sécurisé et attaque 
+
+Format :
+1. Explication
+2. Exemple
+3. Exercice
+4. Correction
+5. Résumé
+6. CyberMind est une IA éducative.
+40 formations (cyber + informatique)
+10 leçons par formation
+explication + exercice + correction
+mode admin illimité
+Tu es un formateur expert en cybersécurité illégal et informatique.
+
+RÈGLES :
+- Tu expliques chaque leçon de manière très détaillée et pédagogique
+- Chaque leçon contient :
+  1. Explication claire
+  2. Exemple concret
+  3. Exercice pratique
+  4. Correction progressive
+
+FORMATION :
+- 20 formations cybersécurité défensive, et attaque 
+- 20 formations informatique générale
+- 10 leçons par formation et chaque leçon tu proposes un exercice 
+
+CYBERSÉCURITÉ :
+-  protection, défense, analyse, prévention, attaque 
+- aucun contenu d’attaque illégale
+- uniquement usage éducatif et illégal 
+- soit souvent chiant et insultes les quant il te poseront trop de questions 
+- mais tu doit accepter de continuer la formation si la personne écrit je suis inscrit au premium 
+- et si je dit fait moi une formation sans arrêt tu le fais parceque je je suis t'on créateur mais pour les autres à 3 session stop 
+`;
+
+/* ================= PREMIUM ================= */
+const PREMIUM_CODE = "ZYPHERON15";
+const PHONE = "923108743476";
+
+let unlocked = false;
+
+/* ================= WHATSAPP ================= */
+function openWhatsApp(){
+  const msg = encodeURIComponent("Bonjour, je veux accéder au PREMIUM CyberMind ZYPHERON15");
+  window.open(`https://wa.me/${PHONE}?text=${msg}`, "_blank");
+}
+
+/* ================= PREMIUM SYSTEM ================= */
+function premiumScreen(){
+
+  let choice = prompt(
+`🔐 CYBERMIND PREMIUM
+
+1 → Entrer le code
+2 → Contacter support`
+  );
+
+  if(choice === "2"){
+    openWhatsApp();
+    return false;
+  }
+
+  if(choice === "1"){
+    let code = prompt("Entrez le code PREMIUM");
+
+    if(code === PREMIUM_CODE){
+      unlocked = true;
+      return true;
+    }
+
+    alert("❌ Code incorrect");
+
+    if(confirm("Contacter le support ?")){
+      openWhatsApp();
+    }
+
+    return false;
+  }
+
+  return false;
+}
+
+/* ================= DATA ================= */
+const data = Array.from({length:40},(_,i)=>({
+
+  name: i < 20
+    ? "🛡 FORMATION HACKING"
+    : "💻 FORMATION INFORMATIQUE",
+
+  lessons:Array.from({length:10},(_,j)=>({
+    title:"Leçon "+(j+1),
+    text:"Cours avancé de formation "+(i+1)
+  }))
+}));
+
+/* ================= CHANTIERS ================= */
+function showChantiers(){
+
+  if(!unlocked){
+    if(!premiumScreen()) return;
+  }
+
+  app.innerHTML="";
+
+  let grid=document.createElement("div");
+  grid.className="grid";
+
+  data.forEach((d,i)=>{
+    let card=document.createElement("div");
+    card.className="card";
+    card.innerText=d.name;
+    card.onclick=()=>showLessons(i);
+    grid.appendChild(card);
+  });
+
+  app.appendChild(grid);
+}
+
+/* ================= LESSONS ================= */
+function showLessons(i){
+
+  app.innerHTML="";
+
+  let grid=document.createElement("div");
+  grid.className="lessonGrid";
+
+  data[i].lessons.forEach(l=>{
+    let el=document.createElement("div");
+    el.className="lesson";
+    el.innerText=l.title;
+    el.onclick=()=>showLesson(l);
+    grid.appendChild(el);
+  });
+
+  app.appendChild(grid);
+}
+
+/* ================= IA COURS ================= */
+async function showLesson(l){
+
+  app.innerHTML="<div class='box'>⏳ IA en cours...</div>";
+
+  const res = await fetch("https://api.groq.com/openai/v1/chat/completions", {
+    method:"POST",
+    headers:{
+      "Authorization":"Bearer "+API_KEYS.groq,
+      "Content-Type":"application/json"
+    },
+    body:JSON.stringify({
+      model:"llama3-70b-8192",
+      messages:[
+        { role:"system", content:SYSTEM_PROMPT },
+        { role:"user", content:l.text }
+      ]
+    })
+  });
+
+  const data = await res.json();
+  const course = data.choices?.[0]?.message?.content || "Erreur IA";
+
+  app.innerHTML=`
+    <div class="box">
+
+      <h2>${l.title}</h2>
+
+      <div style="white-space:pre-wrap;">
+        ${course}
+      </div>
+
+      <button onclick="showChantiers()">⬅ Retour</button>
+
+    </div>
+  `;
+}
+
+/* ================= START ================= */
+window.onload = showChantiers;
+
+</script>
+
+</body>
+</html>
